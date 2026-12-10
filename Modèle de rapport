@@ -12,7 +12,7 @@ Commande SQL utilisée :
 
 .tables
 
-Capture d'écran 1 : https://github.com/2475600/TP3Cyber/blob/218789e096b6fec88cf7df2a5251f25b41d9c62e/1.png
+Capture d'écran 1 : [Insérer la capture montrant les tables de la base de données.]
 
 2. Étape 2 — Consultation des mots de passe
 
@@ -22,7 +22,7 @@ Commande SQL :
 
 SELECT * FROM Utilisateurs;
 
-Capture d'écran 2 : [Insérer la capture montrant les mots de passe ou leurs empreintes dans la base originale.]
+Capture d'écran 2 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/1.png
 
 3. Étape 3 — Tentative de récupération des mots de passe
 
@@ -38,7 +38,7 @@ hashcat -m 0 hashes.txt --show
 
 Le résultat réel de cette tentative doit être présenté dans la capture d'écran.
 
-Capture d'écran 3 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/2.png
+Capture d'écran 3 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/3.png
 
 Correctif implanté
 
@@ -68,7 +68,7 @@ J'ai vérifié que le mot de passe était stocké sous forme d'une empreinte BCr
 
 J'ai vérifié que l'authentification fonctionnait avec le mot de passe original.
 
-Capture d'écran 4 : [Insérer la capture montrant l'empreinte BCrypt dans SQLite.]
+Capture d'écran 4 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/4.png
 
 Capture d'écran 5 : [Insérer la capture montrant la connexion réussie.]
 
@@ -96,7 +96,7 @@ Commande SQL :
 
 SELECT * FROM Utilisateurs;
 
-Capture d'écran 2 : [Insérer la capture montrant les valeurs NAS de la base originale.]
+Capture d'écran 2 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/1.png
 
 3. Étape 3 — Tentative de déchiffrement
 
@@ -165,7 +165,7 @@ J'ai vérifié que le NAS était enregistré sous forme d'une chaîne Base64 cor
 
 J'ai vérifié le code compilé avec un décompilateur .NET afin de confirmer l'utilisation d'AES-GCM et le chargement externe de la clé.
 
-Capture d'écran 4 : [Insérer la capture du NAS chiffré dans SQLite.]
+Capture d'écran 4 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/4.png
 
 Capture d'écran 5 : [Insérer la capture du code décompilé montrant AES-GCM et la récupération de la variable d'environnement.]
 
