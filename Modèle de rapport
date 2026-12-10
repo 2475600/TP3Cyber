@@ -1,0 +1,239 @@
+Rapport TP3 de Cybersec — Aedan Ravet Smith
+
+Attaque 1: BD fuitée et mots de passe
+
+1. Étape 1 — Ouverture de la base de données fuitée
+
+J'ai ouvert une copie de la base de données fournie pour le TP avec DB Browser for SQLite.
+
+J'ai consulté les tables disponibles afin de repérer les informations concernant les utilisateurs et leurs mots de passe.
+
+Commande SQL utilisée :
+
+.tables
+
+Capture d'écran 1 : [Insérer la capture montrant les tables de la base de données.]
+
+2. Étape 2 — Consultation des mots de passe
+
+J'ai consulté les données de la table des utilisateurs afin d'identifier la méthode utilisée pour stocker les mots de passe.
+
+Commande SQL :
+
+SELECT * FROM Utilisateurs;
+
+Capture d'écran 2 : [Insérer la capture montrant les mots de passe ou leurs empreintes dans la base originale.]
+
+3. Étape 3 — Tentative de récupération des mots de passe
+
+Les empreintes de mots de passe ont été examinées afin de déterminer si elles pouvaient être retrouvées à l'aide d'une attaque par dictionnaire.
+
+Si les empreintes sont bien du MD5 standard, une commande Hashcat adaptée est :
+
+hashcat -m 0 -a 0 hashes.txt wordlist.txt
+
+Pour afficher les résultats :
+
+hashcat -m 0 hashes.txt --show
+
+Le résultat réel de cette tentative doit être présenté dans la capture d'écran.
+
+Capture d'écran 3 : [Insérer la capture du résultat réel de l'attaque.]
+
+Correctif implanté
+
+L'ancien mécanisme de hachage basé sur MD5 a été remplacé par BCrypt dans DonneesSecurite.cs.
+
+Le nouveau mécanisme utilise un facteur de travail de 12 :
+
+BCrypt.Net.BCrypt.HashPassword(motDePasse, workFactor: 12);
+
+La vérification du mot de passe utilise :
+
+BCrypt.Net.BCrypt.Verify(motDePasse, hashEnregistre);
+
+BCrypt est adapté au stockage des mots de passe puisqu'il utilise un sel et un coût de calcul configurable, ce qui rend les attaques par dictionnaire et par force brute plus coûteuses.
+
+Lien vers le commit : [Ajouter le lien du commit Git.]
+
+Preuve que l'attaque ne fonctionne plus avec étapes + capture d'écran
+
+J'ai lancé la version corrigée de l'application.
+
+J'ai créé un nouveau compte de test.
+
+J'ai ouvert la base de données avec DB Browser for SQLite.
+
+J'ai vérifié que le mot de passe était stocké sous forme d'une empreinte BCrypt.
+
+J'ai vérifié que l'authentification fonctionnait avec le mot de passe original.
+
+Capture d'écran 4 : [Insérer la capture montrant l'empreinte BCrypt dans SQLite.]
+
+Capture d'écran 5 : [Insérer la capture montrant la connexion réussie.]
+
+Attaque 2: BD fuitée et chiffrement
+
+1. Étape 1 — Ouverture de la base de données fuitée
+
+J'ai ouvert la copie de la base de données fournie pour le TP avec DB Browser for SQLite.
+
+J'ai consulté les tables et les colonnes contenant les informations des utilisateurs et les NAS.
+
+Commandes SQL :
+
+.tables
+
+.schema
+
+Capture d'écran 1 : [Insérer la capture montrant la structure de la base.]
+
+2. Étape 2 — Consultation des NAS
+
+J'ai consulté les valeurs NAS enregistrées dans la base de données afin d'identifier le mécanisme de chiffrement original.
+
+Commande SQL :
+
+SELECT * FROM Utilisateurs;
+
+Capture d'écran 2 : [Insérer la capture montrant les valeurs NAS de la base originale.]
+
+3. Étape 3 — Tentative de déchiffrement
+
+J'ai examiné le mécanisme de chiffrement original dans DonneesSecurite.cs afin de comprendre comment les valeurs NAS étaient transformées.
+
+La démonstration doit utiliser l'algorithme original du projet et la copie de la base fournie.
+
+Capture d'écran 3 : [Insérer la capture du résultat réel du déchiffrement.]
+
+Correctif implanté
+
+Le mécanisme de chiffrement maison a été remplacé par AES-256-GCM dans DonneesSecurite.cs.
+
+La nouvelle solution utilise :
+
+Une clé AES de 256 bits.
+
+Un nonce aléatoire de 12 octets.
+
+Une étiquette d'authentification de 16 octets.
+
+Un nonce différent pour chaque chiffrement.
+
+Une vérification d'intégrité pendant le déchiffrement.
+
+Un encodage Base64 pour enregistrer les données chiffrées dans SQLite.
+
+La structure enregistrée est :
+
+Nonce || Tag || Texte chiffré
+
+La clé est récupérée à partir de la variable d'environnement TP3_AES_KEY. Elle n'est donc pas inscrite directement dans le code source.
+
+Lien vers le commit : [Ajouter le lien du commit Git.]
+
+Où est stockée la clé et pourquoi.
+
+La clé AES est stockée dans une variable d'environnement Windows appelée TP3_AES_KEY.
+
+Cette méthode permet de séparer la clé du code source et de la base de données. Ainsi, une personne qui obtient uniquement le fichier SQLite ou le code source ne possède pas automatiquement la clé nécessaire pour déchiffrer les NAS.
+
+Pour générer une clé aléatoire de 256 bits avec PowerShell :
+
+$octets = New-Object byte[] 32
+$generateur = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$generateur.GetBytes($octets)
+$generateur.Dispose()
+$cle = [Convert]::ToBase64String($octets)
+[Environment]::SetEnvironmentVariable("TP3_AES_KEY", $cle, "User")
+
+La clé doit être conservée dans un gestionnaire de secrets ou un mécanisme sécurisé de configuration. Elle ne doit pas être publiée dans Git ni dans le rapport.
+
+Preuve que l'attaque ne fonctionne plus avec étapes + capture d'écran
+
+J'ai configuré la variable d'environnement TP3_AES_KEY.
+
+J'ai redémarré Visual Studio pour charger la variable.
+
+J'ai lancé la version corrigée de l'application.
+
+J'ai créé un compte de test avec un NAS de test.
+
+J'ai ouvert la base de données avec DB Browser for SQLite.
+
+J'ai vérifié que le NAS était enregistré sous forme d'une chaîne Base64 correspondant aux données chiffrées.
+
+J'ai vérifié le code compilé avec un décompilateur .NET afin de confirmer l'utilisation d'AES-GCM et le chargement externe de la clé.
+
+Capture d'écran 4 : [Insérer la capture du NAS chiffré dans SQLite.]
+
+Capture d'écran 5 : [Insérer la capture du code décompilé montrant AES-GCM et la récupération de la variable d'environnement.]
+
+Attaque 3: Injection SQL (version originale)
+
+1. Étape 1 — Lancement de l'application originale
+
+J'ai lancé le fichier consoleApp.exe original fourni pour le TP, avant l'application des correctifs.
+
+Capture d'écran 1 : [Insérer la capture montrant le lancement de l'application originale.]
+
+2. Étape 2 — Tentative d'injection SQL
+
+J'ai testé une entrée spécialement conçue pour vérifier si les données saisies pouvaient modifier la requête SQL.
+
+Exemple d'entrée de test :
+
+' OR 1=1 --
+
+Cette entrée doit être testée dans le champ approprié de l'application originale.
+
+Capture d'écran 2 : [Insérer la capture montrant la saisie et le résultat réel.]
+
+3. Étape 3 — Résultat de l'attaque
+
+J'ai observé le comportement de l'application après la saisie de l'entrée de test.
+
+Le résultat réel doit être décrit ici : [Préciser les données affichées ou le comportement constaté.]
+
+Capture d'écran 3 : [Insérer la capture du résultat.]
+
+Correctif implanté
+
+Les requêtes SQL vulnérables ont été corrigées dans DonneesAcces.cs.
+
+Les méthodes concernées sont notamment :
+
+BDCreerUtilisateur
+
+BDRevenusPour
+
+BDUtilisateurParSonNom
+
+BDCreerRevenu
+
+La concaténation directe des données utilisateur a été remplacée par des requêtes paramétrées.
+
+Exemple :
+
+command.CommandText =
+    "SELECT * FROM Utilisateurs WHERE Nom = @nom";
+
+command.Parameters.AddWithValue("@nom", nom);
+
+Les paramètres empêchent les données saisies par l'utilisateur d'être interprétées comme des instructions SQL.
+
+Lien vers le commit : [Ajouter le lien du commit Git.]
+
+Preuve que l'attaque ne fonctionne plus avec étapes + capture d'écran
+
+J'ai lancé la version corrigée de l'application.
+
+J'ai utilisé la même entrée de test que dans la version originale.
+
+J'ai observé que l'entrée était traitée comme une valeur ordinaire et ne modifiait pas la structure de la requête SQL.
+
+J'ai vérifié que les opérations normales de création de compte et de consultation des revenus fonctionnaient toujours.
+
+Capture d'écran 4 : [Insérer la capture de la tentative dans la version corrigée.]
+
+Capture d'écran 5 : [Insérer la capture montrant le fonctionnement normal de l'application corrigée.]
