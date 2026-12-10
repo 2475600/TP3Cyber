@@ -12,7 +12,7 @@ Commande SQL utilisée :
 
 .tables
 
-Capture d'écran 1 : [Insérer la capture montrant les tables de la base de données.]
+Capture d'écran 1 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/7.png
 
 2. Étape 2 — Consultation des mots de passe
 
@@ -70,7 +70,7 @@ J'ai vérifié que l'authentification fonctionnait avec le mot de passe original
 
 Capture d'écran 4 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/4.png
 
-Capture d'écran 5 : [Insérer la capture montrant la connexion réussie.]
+Capture d'écran 5 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/6.png
 
 Attaque 2: BD fuitée et chiffrement
 
@@ -86,7 +86,7 @@ Commandes SQL :
 
 .schema
 
-Capture d'écran 1 : [Insérer la capture montrant la structure de la base.]
+Capture d'écran 1 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/7.png
 
 2. Étape 2 — Consultation des NAS
 
@@ -104,7 +104,8 @@ J'ai examiné le mécanisme de chiffrement original dans DonneesSecurite.cs afin
 
 La démonstration doit utiliser l'algorithme original du projet et la copie de la base fournie.
 
-Capture d'écran 3 : [Insérer la capture du résultat réel du déchiffrement.]
+Capture d'écran 3 : https://github.com/2475600/TP3Cyber/blob/bc9d3350783a1291dda627d72f8fa3003ad8104a/12.png
+                    https://github.com/2475600/TP3Cyber/blob/bc9d3350783a1291dda627d72f8fa3003ad8104a/13.png
 
 Correctif implanté
 
@@ -167,15 +168,13 @@ J'ai vérifié le code compilé avec un décompilateur .NET afin de confirmer l'
 
 Capture d'écran 4 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/4.png
 
-Capture d'écran 5 : [Insérer la capture du code décompilé montrant AES-GCM et la récupération de la variable d'environnement.]
-
 Attaque 3: Injection SQL (version originale)
 
 1. Étape 1 — Lancement de l'application originale
 
 J'ai lancé le fichier consoleApp.exe original fourni pour le TP, avant l'application des correctifs.
 
-Capture d'écran 1 : [Insérer la capture montrant le lancement de l'application originale.]
+Capture d'écran 1 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/image_a06fc1.png
 
 2. Étape 2 — Tentative d'injection SQL
 
@@ -187,15 +186,15 @@ Exemple d'entrée de test :
 
 Cette entrée doit être testée dans le champ approprié de l'application originale.
 
-Capture d'écran 2 : [Insérer la capture montrant la saisie et le résultat réel.]
+Capture d'écran 2 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/10.png
 
 3. Étape 3 — Résultat de l'attaque
 
 J'ai observé le comportement de l'application après la saisie de l'entrée de test.
 
-Le résultat réel doit être décrit ici : [Préciser les données affichées ou le comportement constaté.]
+Le résultat réel doit être décrit ici : Lors de la tentative de connexion avec ' OR 1=1 -- dans la version originale, l'application affiche « Connexion échouée, mauvais nom et/ou mot de passe » et revient au menu principal.
 
-Capture d'écran 3 : [Insérer la capture du résultat.]
+Capture d'écran 3 : https://github.com/2475600/TP3Cyber/blob/e41c4ab192a075d658aa0a5a7f5edff8d98e960e/10.png
 
 Correctif implanté
 
@@ -234,6 +233,4 @@ J'ai observé que l'entrée était traitée comme une valeur ordinaire et ne mod
 
 J'ai vérifié que les opérations normales de création de compte et de consultation des revenus fonctionnaient toujours.
 
-Capture d'écran 4 : [Insérer la capture de la tentative dans la version corrigée.]
-
-Capture d'écran 5 : [Insérer la capture montrant le fonctionnement normal de l'application corrigée.]
+Capture d'écran 5 : https://github.com/2475600/TP3Cyber/blob/091e16bf08f5b5ccd3d055db9326b21bbe717874/11.png
