@@ -38,7 +38,7 @@ hashcat -m 0 hashes.txt --show
 
 Le résultat réel de cette tentative doit être présenté dans la capture d'écran.
 
-Capture d'écran 3 : [Insérer la capture du résultat réel de l'attaque.]
+Capture d'écran 3 : 
 
 Correctif implanté
 
